@@ -178,7 +178,7 @@ function processAllData() {
     var experimentsMap = {};
     for (var i = 0; i < experimentsData.length; i++) {
         var exp = experimentsData[i];
-        var pid = exp['peptide_id'];
+        var pid = parseInt(exp['peptide_id']);
         if (pid) {
             if (!experimentsMap[pid]) experimentsMap[pid] = [];
             experimentsMap[pid].push(exp);
@@ -188,7 +188,7 @@ function processAllData() {
     var referencesMap = {};
     for (var i = 0; i < referencesData.length; i++) {
         var ref = referencesData[i];
-        var pid = ref['peptide_id'];
+        var pid = parseInt(ref['peptide_id']);
         if (pid) {
             if (!referencesMap[pid]) referencesMap[pid] = [];
             referencesMap[pid].push(ref);
@@ -198,7 +198,7 @@ function processAllData() {
     var modificationsMap = {};
     for (var i = 0; i < modificationsData.length; i++) {
         var mod = modificationsData[i];
-        var pid = mod['peptide_id'];
+        var pid = parseInt(mod['peptide_id']);
         if (pid) {
             if (!modificationsMap[pid]) modificationsMap[pid] = [];
             modificationsMap[pid].push(mod);
@@ -208,7 +208,7 @@ function processAllData() {
     var pdbMap = {};
     for (var i = 0; i < pdbData.length; i++) {
         var pdb = pdbData[i];
-        var pid = pdb['peptide_id'];
+        var pid = parseInt(pdb['peptide_id']);
         if (pid) {
             if (!pdbMap[pid]) pdbMap[pid] = [];
             pdbMap[pid].push(pdb);
@@ -218,7 +218,7 @@ function processAllData() {
     var enhanced = [];
     for (var i = 0; i < peptidesData.length; i++) {
         var p = peptidesData[i];
-        var pid = p['peptide_id'] || i + 1;
+        var pid = parseInt(p['peptide_id']) || (i + 1);
         var rawSeq = p['sequence_1'] || '';
         var threeSeq = p['sequence_3'] || '';
         
