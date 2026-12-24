@@ -1396,7 +1396,7 @@ function displayBrowseResults() {
 }
 
 function displayTableView(container) {
-    var h = '<div class="table-wrapper"><table class="data-table" style="width:100%;min-width:1000px;"><thead><tr><th onclick="sortBy(\'peptide_name\')">Name</th><th onclick="sortBy(\'sequence_one_letter\')">Sequence</th><th onclick="sortBy(\'length\')">Len</th><th onclick="sortBy(\'molecular_weight\')">MW</th><th>Mods</th><th onclick="sortBy(\'source_organism\')">Source</th><th onclick="sortBy(\'has_pdb\')">PDB</th><th>Details</th></tr></thead><tbody>';
+    var h = '<div class="table-wrapper"><table class="data-table" style="width:100%;min-width:1000px;"><thead><tr><th onclick="sortBy(\'id\')">ID</th><th onclick="sortBy(\'peptide_name\')">Name</th><th onclick="sortBy(\'sequence_one_letter\')">Sequence</th><th onclick="sortBy(\'length\')">Len</th><th onclick="sortBy(\'molecular_weight\')">MW</th><th>Mods</th><th onclick="sortBy(\'source_organism\')">Source</th><th onclick="sortBy(\'has_pdb\')">PDB</th><th>Details</th></tr></thead><tbody>';
     filteredPeptides.forEach(function(p) {
         var seq = (p.sequence_one_letter || ''); if (seq.length > 35) seq = seq.substring(0, 35) + '...';
         var u = getPeptideUrl(p.id, p.peptide_name);
@@ -1406,7 +1406,7 @@ function displayTableView(container) {
             var mf = p.modifications.map(function(m) { return m.replace(/_/g, ' '); });
             mods = '<span style="font-size:0.65rem;color:#d69e2e;" title="' + mf.join(', ') + '">' + mf.slice(0, 3).join(', ') + (mf.length > 3 ? ' +' + (mf.length - 3) : '') + '</span>';
         } else { mods = '<span style="color:#a0aec0;font-size:0.65rem;">—</span>'; }
-        h += '<tr><td><a href="' + u + '" style="color:#2c5282;font-weight:bold;">' + (p.peptide_name || 'N/A') + '</a></td><td style="font-family:monospace;font-size:0.7rem;">' + seq + '</td><td>' + (p.length || 'N/A') + '</td><td>' + (p.molecular_weight ? p.molecular_weight.toFixed(1) : 'N/A') + '</td><td>' + mods + '</td><td>' + (p.source_organism || 'N/A') + '</td><td style="text-align:center;">' + pdb + '</td><td><a href="' + u + '" class="btn-primary" style="padding:4px 10px;font-size:0.7rem;">View</a></td></tr>';
+        h += '<tr><td style="font-family:monospace;color:#718096;">' + p.id + '</td><td><a href="' + u + '" style="color:#2c5282;font-weight:bold;">' + (p.peptide_name || 'N/A') + '</a></td><td style="font-family:monospace;font-size:0.7rem;">' + seq + '</td><td>' + (p.length || 'N/A') + '</td><td>' + (p.molecular_weight ? p.molecular_weight.toFixed(1) : 'N/A') + '</td><td>' + mods + '</td><td>' + (p.source_organism || 'N/A') + '</td><td style="text-align:center;">' + pdb + '</td><td><a href="' + u + '" class="btn-primary" style="padding:4px 10px;font-size:0.7rem;">View</a></td></tr>';
     });
     h += '</tbody></table></div>'; container.innerHTML = h;
 }
